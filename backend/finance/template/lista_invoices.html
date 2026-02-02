@@ -1,0 +1,14 @@
+{% for inv in invoices %}
+<tr>
+  <td>{{ inv.tipo }}</td>
+  <td>{{ inv.referencia }}</td>
+  <td>{{ inv.valor }}</td>
+  <td>{{ inv.status }}</td>
+  <td>
+    {% if inv.status == 'PENDENTE' %}
+      <a href="{% url 'finance:pagar_invoice' inv.id %}">Pagar</a>
+    {% endif %}
+    <a href="{% url 'finance:extornar_invoice' inv.id %}">Extornar</a>
+  </td>
+</tr>
+{% endfor %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Cadastrar Novo Funcionário</h2>
+
+<form method="post" class="form" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+<a href="{% url 'rh:lista_funcionarios' %}" class="btn btn-secondary mt-3">Voltar à Lista</a>
+{% endblock %}

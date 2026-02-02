@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Lista de Funcionários</h2>
+
+<a href="{% url 'rh:novo_funcionario' %}" class="btn btn-success mb-3">Novo Funcionário</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Departamento</th>
+            <th>Cargo</th>
+            <th>Data Admissão</th>
+            <th>Ativo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for f in funcionarios %}
+        <tr>
+            <td>{{ f.usuario.get_full_name }}</td>
+            <td>{{ f.departamento.nome }}</td>
+            <td>{{ f.cargo.nome }}</td>
+            <td>{{ f.data_admissao }}</td>
+            <td>{{ f.ativo|yesno:"Sim,Não" }}</td>
+            <td>
+                <a href="#" class="btn btn-info btn-sm">Editar</a>
+                <a href="#" class="btn btn-danger btn-sm">Excluir</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Nenhum funcionário cadastrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

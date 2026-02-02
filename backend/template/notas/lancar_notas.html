@@ -1,0 +1,29 @@
+<h2>Lançar Nota</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Lançar</button>
+</form>
+
+<h3>Notas lançadas</h3>
+<table>
+  <tr>
+    <th>Aluno</th>
+    <th>Valor</th>
+    <th>Professor</th>
+    <th>Data</th>
+    <th>Editável</th>
+  </tr>
+  {% for nota in notas %}
+  <tr>
+    <td>{{ nota.aluno.nome }} {{ nota.aluno.sobrenome }}</td>
+    <td>{{ nota.valor }}</td>
+    <td>{{ nota.professor.nome if nota.professor else '-' }}</td>
+    <td>{{ nota.data_lancamento }}</td>
+    <td>{{ nota.editavel }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<a href="{% url 'fechar_professor' disciplina_id=notas.first.disciplina.id %}">Fechar Notas (Professor)</a>
+<a href="{% url 'fechar_diretor' disciplina_id=notas.first.disciplina.id %}">Fechar Notas (Diretor)</a>

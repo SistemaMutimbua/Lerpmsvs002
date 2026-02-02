@@ -1,0 +1,23 @@
+<h2>Lista de Turmas</h2>
+<table>
+  <tr>
+    <th>Código</th>
+    <th>Nome</th>
+    <th>Classe</th>
+    <th>Turno</th>
+    <th>Status</th>
+    <th>Ações</th>
+  </tr>
+  {% for turma in turmas %}
+  <tr>
+    <td>{{ turma.codigo }}</td>
+    <td>{{ turma.nome }}</td>
+    <td>{{ turma.classe }}</td>
+    <td>{{ turma.turno }}</td>
+    <td>{{ turma.status }}</td>
+    <td>
+      <a href="{% url 'detalhes_turma' turma.id %}">Detalhes</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>

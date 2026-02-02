@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Notificações{% endblock %}
+
+{% block content %}
+<h2>Notificações</h2>
+<ul class="list-group">
+    {% for n in notificacoes %}
+    <li class="list-group-item {% if not n.lido %}list-group-item-warning{% endif %}">
+        <strong>{{ n.titulo }}</strong> - {{ n.mensagem }} <br>
+        <small>{{ n.criada_em|date:"d/m/Y H:i" }}</small>
+    </li>
+    {% empty %}
+    <li class="list-group-item">Nenhuma notificação</li>
+    {% endfor %}
+</ul>
+{% endblock %}

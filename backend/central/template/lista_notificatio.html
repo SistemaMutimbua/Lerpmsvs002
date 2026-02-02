@@ -1,0 +1,19 @@
+<h2>Painel de Notificações Central</h2>
+<table>
+    <tr>
+        <th>Escola</th>
+        <th>Título</th>
+        <th>Mensagem</th>
+        <th>Status</th>
+        <th>Criado em</th>
+    </tr>
+    {% for n in notificacoes %}
+    <tr>
+        <td>{{ n.escola }}</td>
+        <td>{{ n.titulo }}</td>
+        <td>{{ n.mensagem }}</td>
+        <td>{{ n.status }}</td>
+        <td>{{ n.criado_em }}</td>
+    </tr>
+    {% endfor %}
+</table>

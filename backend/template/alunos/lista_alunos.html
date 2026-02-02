@@ -1,0 +1,19 @@
+<h2>Lista de Alunos</h2>
+<table>
+  <tr>
+    <th>Código</th>
+    <th>Nome</th>
+    <th>Turma</th>
+    <th>Ações</th>
+  </tr>
+  {% for aluno in alunos %}
+  <tr>
+    <td>{{ aluno.codigo }}</td>
+    <td>{{ aluno.nome }} {{ aluno.sobrenome }}</td>
+    <td>{{ aluno.turma.nome if aluno.turma else '-' }}</td>
+    <td>
+      <a href="{% url 'ficha_aluno_pdf' aluno.id %}">Ficha PDF</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>

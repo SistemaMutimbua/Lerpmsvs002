@@ -1,0 +1,13 @@
+<h2>Usuários Pendentes</h2>
+{% for user in pendentes %}
+  <p>{{ user.nome }} ({{ user.perfil }}) - {{ user.email }}
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="usuario_id" value="{{ user.id }}">
+      <button name="acao" value="aprovar">Aprovar</button>
+      <button name="acao" value="negar">Negar</button>
+    </form>
+  </p>
+{% empty %}
+  <p>Sem usuários pendentes.</p>
+{% endfor %}

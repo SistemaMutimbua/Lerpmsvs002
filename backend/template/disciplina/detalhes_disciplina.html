@@ -1,0 +1,3 @@
+<h2>Detalhes da Disciplina: {{ disciplina.nome }}</h2>
+<p>Turma: {{ disciplina.turma.nome }} | Professor: {{ disciplina.professor.nome if disciplina.professor else '-' }} | Status: {{ disciplina.status }}</p>
+<p>Carga Horária: {{ disciplina.carga_horaria }} horas/semana</p>

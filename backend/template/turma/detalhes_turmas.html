@@ -1,0 +1,10 @@
+<h2>Detalhes da Turma: {{ turma.nome }}</h2>
+<p>Classe: {{ turma.classe }} | Turno: {{ turma.turno }} | Status: {{ turma.status }}</p>
+<h3>Alunos Atribuídos</h3>
+<ul>
+  {% for aluno in alunos %}
+    <li>{{ aluno.nome }} {{ aluno.sobrenome }} ({{ aluno.codigo }})</li>
+  {% empty %}
+    <li>Nenhum aluno atribuído.</li>
+  {% endfor %}
+</ul>

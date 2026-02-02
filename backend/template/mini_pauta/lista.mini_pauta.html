@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Mini Pautas{% endblock %}
+
+{% block content %}
+<h2>Mini Pautas</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Aluno</th>
+            <th>Disciplina</th>
+            <th>Nota</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for mp in mini_pautas %}
+        <tr>
+            <td>{{ mp.aluno.nome }} {{ mp.aluno.sobrenome }}</td>
+            <td>{{ mp.disciplina }}</td>
+            <td>{{ mp.nota }}</td>
+            <td>
+                {% if not mp.editavel %}
+                    <span class="badge bg-success">Fechada</span>
+                {% else %}
+                    <span class="badge bg-warning">Aberta</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if mp.editavel and request.user.categoria == 'professor' %}
+                    <a href="{% url 'fechar_mini_pauta' mp.id %}" class="btn btn-sm btn-danger">Fechar</a>
+                {% endif %}
+                <a href="{% url 'gerar_pdf_mini_pauta' mp.aluno.id mp.ano_lectivo %}" class="btn btn-sm btn-primary">PDF</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

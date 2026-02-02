@@ -1,0 +1,19 @@
+# Base Python 3.12 slim para performance
+FROM python:3.12-slim
+
+# Ambiente
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+
+WORKDIR /app
+
+# Copiar dependências
+COPY requirements.txt .
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
+
+# Copiar projeto
+COPY . .
+
+# Rodar migrations + iniciar servidor
+CMD ["gunicorn", "lerp.wsgi:application", "--bind", "0.0.0.0:8000"]

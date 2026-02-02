@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Relatórios RH</h2>
+
+<p>Relatórios detalhados de funcionários, folhas de pagamento, férias e histórico de auditoria.</p>
+
+<a href="#" class="btn btn-primary mb-3">Exportar PDF</a>
+<a href="#" class="btn btn-secondary mb-3">Exportar Excel</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Funcionário</th>
+            <th>Departamento</th>
+            <th>Cargo</th>
+            <th>Salário Base</th>
+            <th>Ativo</th>
+            <th>Data Admissão</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for f in funcionarios %}
+        <tr>
+            <td>{{ f.usuario.get_full_name }}</td>
+            <td>{{ f.departamento.nome }}</td>
+            <td>{{ f.cargo.nome }}</td>
+            <td>{{ f.cargo.salario_base }}</td>
+            <td>{{ f.ativo|yesno:"Sim,Não" }}</td>
+            <td>{{ f.data_admissao }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Nenhum funcionário cadastrado.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

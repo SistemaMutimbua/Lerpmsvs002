@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Pauta Geral{% endblock %}
+
+{% block content %}
+<h2>Pauta Geral</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Aluno</th>
+            <th>Status Professor</th>
+            <th>Status Diretor</th>
+            <th>Status Admin</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for pauta in pautas %}
+        <tr>
+            <td>{{ pauta.aluno.nome }} {{ pauta.aluno.sobrenome }}</td>
+            <td>{% if pauta.fechado_professor %}<span class="badge bg-success">Fechado</span>{% else %}<span class="badge bg-warning">Aberto</span>{% endif %}</td>
+            <td>{% if pauta.fechado_diretor %}<span class="badge bg-success">Fechado</span>{% else %}<span class="badge bg-warning">Aberto</span>{% endif %}</td>
+            <td>{% if pauta.fechado_admin %}<span class="badge bg-success">Fechado</span>{% else %}<span class="badge bg-warning">Aberto</span>{% endif %}</td>
+            <td>
+                {% if not pauta.fechado_diretor and request.user.categoria == 'diretor' %}
+                    <a href="{% url 'fechar_pauta_diretor' pauta.id %}" class="btn btn-sm btn-danger">Fechar Diretor</a>
+                {% endif %}
+                {% if not pauta.fechado_admin and request.user.categoria == 'admin' %}
+                    <form action="{% url 'fechar_pauta_admin' pauta.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="text" name="justificativa" placeholder="Justificativa" required class="form-control form-control-sm mb-1">
+                        <button type="submit" class="btn btn-sm btn-danger">Fechar Admin</button>
+                    </form>
+                {% endif %}
+                <a href="{% url 'gerar_pdf_pauta_geral' pauta.turma.id pauta.ano_lectivo %}" class="btn btn-sm btn-primary">PDF</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

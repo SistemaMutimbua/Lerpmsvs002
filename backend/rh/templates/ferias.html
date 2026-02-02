@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Férias dos Funcionários</h2>
+
+<a href="#" class="btn btn-success mb-3">Solicitar Férias</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Funcionário</th>
+            <th>Início</th>
+            <th>Fim</th>
+            <th>Aprovado</th>
+            <th>Aprovado por</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for f in ferias_list %}
+        <tr class="{% if not f.aprovado %}table-warning{% else %}table-success{% endif %}">
+            <td>{{ f.funcionario.usuario.get_full_name }}</td>
+            <td>{{ f.inicio }}</td>
+            <td>{{ f.fim }}</td>
+            <td>{{ f.aprovado|yesno:"Sim,Não" }}</td>
+            <td>{{ f.aprovado_por.get_full_name if f.aprovado_por else "-" }}</td>
+            <td>
+                {% if not f.aprovado %}
+                <a href="#" class="btn btn-primary btn-sm">Aprovar</a>
+                <a href="#" class="btn btn-danger btn-sm">Recusar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Nenhuma solicitação de férias encontrada.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

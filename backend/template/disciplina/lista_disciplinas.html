@@ -1,0 +1,23 @@
+<h2>Lista de Disciplinas</h2>
+<table>
+  <tr>
+    <th>Código</th>
+    <th>Nome</th>
+    <th>Turma</th>
+    <th>Professor</th>
+    <th>Status</th>
+    <th>Ações</th>
+  </tr>
+  {% for disciplina in disciplinas %}
+  <tr>
+    <td>{{ disciplina.codigo }}</td>
+    <td>{{ disciplina.nome }}</td>
+    <td>{{ disciplina.turma.nome }}</td>
+    <td>{{ disciplina.professor.nome if disciplina.professor else '-' }}</td>
+    <td>{{ disciplina.status }}</td>
+    <td>
+      <a href="{% url 'detalhes_disciplina' disciplina.id %}">Detalhes</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>

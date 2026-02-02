@@ -1,0 +1,24 @@
+# Django
+Django==4.3.2
+
+# Banco de dados
+psycopg2-binary==2.9.9
+
+# Django REST Framework
+djangorestframework==3.20.2
+
+# Autenticação avançada e permissões
+djangorestframework-simplejwt==6.0.1
+
+# Envio de email
+django-anymail==9.6.0
+
+# PDF e relatórios
+reportlab==4.0.0
+
+# Utilitários
+python-decouple==3.8
+django-cors-headers==4.3.0
+
+# Segurança
+django-axes==6.0.0  # prevenção de login suspeito

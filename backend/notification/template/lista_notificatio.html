@@ -1,0 +1,10 @@
+<h2>Notificações</h2>
+<ul>
+{% for n in notificacoes %}
+    <li>
+        <strong>{{ n.titulo }}</strong> - {{ n.mensagem }} <em>{{ n.criado_em }}</em>
+    </li>
+{% empty %}
+    <li>Nenhuma notificação</li>
+{% endfor %}
+</ul>
